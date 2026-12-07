@@ -1,0 +1,13 @@
+{
+  "name": "Sunset",
+  "background": "#170d0a",
+  "panel": "#221209",
+  "surface": "#331b0e",
+  "accent": "#ff8a3d",
+  "accent_secondary": "#ffcf5c",
+  "text": "#ffe8d6",
+  "text_dim": "#b89070",
+  "progress_bg": "#45260f",
+  "warning": "#ff5c3d",
+  "corner_radius": 12.0
+}

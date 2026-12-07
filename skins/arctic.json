@@ -1,0 +1,13 @@
+{
+  "name": "Arctic",
+  "background": "#eef1f4",
+  "panel": "#e2e7ec",
+  "surface": "#ffffff",
+  "accent": "#0a84ff",
+  "accent_secondary": "#64d2ff",
+  "text": "#1c1c1e",
+  "text_dim": "#6e6e73",
+  "progress_bg": "#ccd3da",
+  "warning": "#d70015",
+  "corner_radius": 10.0
+}

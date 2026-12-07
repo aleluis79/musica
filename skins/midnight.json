@@ -1,0 +1,13 @@
+{
+  "name": "Midnight",
+  "background": "#0b0b0d",
+  "panel": "#141416",
+  "surface": "#1e1e22",
+  "accent": "#33ff66",
+  "accent_secondary": "#00c8ff",
+  "text": "#dcdcdc",
+  "text_dim": "#82828a",
+  "progress_bg": "#2a2a30",
+  "warning": "#ff5544",
+  "corner_radius": 6.0
+}

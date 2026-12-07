@@ -1,0 +1,13 @@
+{
+  "name": "Neon",
+  "background": "#120820",
+  "panel": "#1a0f2e",
+  "surface": "#251740",
+  "accent": "#c04cff",
+  "accent_secondary": "#ff4ca8",
+  "text": "#f0e8ff",
+  "text_dim": "#9a8ab8",
+  "progress_bg": "#33204f",
+  "warning": "#ff5c7a",
+  "corner_radius": 10.0
+}

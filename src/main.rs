@@ -27,8 +27,17 @@ fn main() -> eframe::Result {
         std::env::set_var("WAYLAND_DISPLAY", "");
     }
 
+    // Ícono de la ventana/tarea (ecualizador verde estilo Winamp).
+    // `eframe::icon_data` decodifica el PNG embebido en tiempo de compilación,
+    // así que no hace falta ninguna dependencia extra de imágenes.
+    let icon = std::sync::Arc::new(
+        eframe::icon_data::from_png_bytes(include_bytes!("../assets/icon.png"))
+            .expect("assets/icon.png debe ser un PNG válido"),
+    );
+
     let options = eframe::NativeOptions {
         viewport: egui::ViewportBuilder::default()
+            .with_icon(icon)
             .with_inner_size(initial_size())
             // Ventana de tamaño fijo: sin maximizar ni redimensionar a mano.
             .with_resizable(false)

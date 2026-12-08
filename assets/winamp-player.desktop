@@ -1,0 +1,16 @@
+[Desktop Entry]
+Type=Application
+Version=1.0
+Name=Winamp Player
+GenericName=Reproductor de música
+Comment=Reproductor de música inspirado en Winamp, moderno y skinnable
+Exec=winamp_player
+Icon=winamp-player
+Terminal=false
+Categories=AudioVideo;Audio;AudioVideo;Player;
+Keywords=música;audio;player;winamp;mp3;
+
+# Instalación manual (Linux):
+#   cp assets/icon.png ~/.local/share/icons/hicolor/256x256/apps/winamp-player.png
+#   cp assets/winamp-player.desktop ~/.local/share/applications/
+#   update-desktop-database ~/.local/share/applications   # opcional

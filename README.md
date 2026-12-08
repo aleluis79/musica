@@ -40,6 +40,22 @@ con [egui/eframe](https://github.com/emilk/egui), [rodio](https://github.com/rod
 cargo run --release
 ```
 
+## Compilación y CI
+
+El proyecto compila en Linux y Windows sin cambios. El workflow
+`.github/workflows/build.yml` genera binarios de release para ambas
+plataformas (el `.exe` de Windows lleva el ícono incrustado). Se activa al
+empujar una etiqueta de versión y publica un GitHub Release con los binarios:
+
+```sh
+git tag v0.1.0
+git push origin v0.1.0
+```
+
+También puede ejecutarse a mano desde la pestaña *Actions* (botón
+*Run workflow*), en cuyo caso los binarios quedan como *artifacts* de la
+ejecución.
+
 ## Skins personalizados
 
 Coloca archivos `.json` en el directorio de datos (impreso al iniciar si no
@@ -100,4 +116,6 @@ src/
   skin.rs      skins y paleta
   config.rs    configuración persistente
 skins/         temas JSON embebidos
+assets/        ícono de la aplicación (PNG, ICO, .desktop y script generador)
+build.rs       incrusta el ícono en el .exe de Windows
 ```

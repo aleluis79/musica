@@ -648,21 +648,25 @@ impl App {
             .find(|n| n.to_lowercase() == current)
             .unwrap_or_else(|| current.clone());
 
-        egui::ComboBox::from_id_salt("skin_selector")
-            .selected_text(format!("🎨 {current_label}"))
-            .show_ui(ui, |ui| {
-                let names = self.skin_manager.names();
-                for name in &names {
-                    let selected = name.to_lowercase() == current;
-                    // `selectable_label` nunca marca `changed`; hay que usar
-                    // `clicked` para detectar la selección.
-                    if ui.selectable_label(selected, name).clicked() {
-                        self.skin_manager.set_current(name);
-                        self.dirty = true; // persistir el skin elegido
-                        ui.ctx().request_repaint();
-                    }
+        // Se usa `menu_button` en vez de `ComboBox`: en egui 0.29 el botón del
+        // `ComboBox`, añadido en una fila horizontal, se desplaza varios puntos
+        // hacia abajo respecto al resto de controles (calcula su rectángulo con
+        // `available_rect_before_wrap`, cuya altura no coincide con la de la
+        // fila). `menu_button` es el botón desplegable idiomático y se alinea
+        // exactamente con los demás (ver `tests/topbar_alignment.rs`).
+        ui.menu_button(format!("🎨 {current_label}"), |ui| {
+            let names = self.skin_manager.names();
+            for name in &names {
+                let selected = name.to_lowercase() == current;
+                // `selectable_label` nunca marca `changed`; hay que usar
+                // `clicked` para detectar la selección.
+                if ui.selectable_label(selected, name).clicked() {
+                    self.skin_manager.set_current(name);
+                    self.dirty = true; // persistir el skin elegido
+                    ui.ctx().request_repaint();
                 }
-            });
+            }
+        });
     }
 
     /// Dibuja las barras del visualizador con degradado de acentos.

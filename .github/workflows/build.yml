@@ -27,6 +27,12 @@ jobs:
 
       - uses: dtolnay/rust-toolchain@stable
 
+      # cpal enlaza ALSA en tiempo de compilación (alsa-sys); Wayland y X11
+      # sí se cargan en runtime y no hacen falta.
+      - name: Dependencias de sistema (Linux)
+        if: matrix.os == 'ubuntu-latest'
+        run: sudo apt-get update && sudo apt-get install -y libasound2-dev
+
       - uses: Swatinem/rust-cache@v2
 
       # Las pruebas de audio se omiten solas: el runner no tiene dispositivo
